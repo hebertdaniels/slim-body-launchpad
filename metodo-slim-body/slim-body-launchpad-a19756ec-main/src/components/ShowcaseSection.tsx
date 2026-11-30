@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CTA_PLANOS } from "@/lib/cta";
 import LeadModal from "./LeadModal";
 
 const images = [
@@ -97,12 +98,12 @@ const ShowcaseSection = () => {
             className="h-14 gap-3 rounded-xl bg-accent px-10 text-lg font-bold text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
           >
             <MessageCircle className="h-5 w-5" />
-            Entrar no Grupo
+            <span className="uppercase">{CTA_PLANOS.label}</span>
           </Button>
         </div>
       </div>
 
-      <LeadModal open={modalOpen} onOpenChange={setModalOpen} />
+      <LeadModal cta={CTA_PLANOS} open={modalOpen} onOpenChange={setModalOpen} />
     </section>
   );
 };

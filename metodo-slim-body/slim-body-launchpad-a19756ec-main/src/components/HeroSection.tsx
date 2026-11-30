@@ -1,3 +1,4 @@
+import { CTA_CONSULTA } from "@/lib/cta";
 import LeadForm from "./LeadForm";
 
 const HeroSection = () => {
@@ -11,29 +12,29 @@ const HeroSection = () => {
         {/* Main row: centered, height driven by left column */}
         <div className="mx-auto flex flex-col-reverse gap-8 md:flex-row md:items-stretch md:justify-center md:gap-8">
           {/* Left column - max-w-3xl, determines row height */}
-          <div className="flex w-full max-w-md flex-col items-center text-center md:items-end md:text-right">
+          <div className="flex w-full max-w-md flex-col items-center self-center text-center md:items-end md:self-auto md:text-right">
             <h1
               id="hero-title"
-              className="mb-4 text-[2.5rem] font-light leading-none tracking-tight text-foreground md:text-[3.5rem] lg:text-[4.5rem]"
+              className="mb-6 text-[2.5rem] font-light leading-none tracking-tight text-foreground md:text-[3rem] lg:text-[4rem]"
             >
-              Método<br />
-              <span className="text-primary">Corpo Slim</span>
+              Camila Matos
+              <span className="mt-2 block text-[0.6em] text-primary">Nutricionista</span>
             </h1>
-            <p className="mb-3 text-justify text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Emagreça com <strong className="text-foreground">estratégia, acompanhamento e um plano pensado para a sua vida.</strong>
+            <p className="mb-4 text-lg leading-relaxed text-muted-foreground">
+              Sou <strong className="text-foreground">Camila Matos</strong>,
+              nutricionista esportiva, especializada em emagrecimento e
+              comportamento alimentar. Meu trabalho é ajudar pessoas a
+              transformarem sua composição corporal por meio de estratégias
+              nutricionais individualizadas, respeitando seus objetivos, sua
+              rotina e suas necessidades.
             </p>
-            <p className="mb-4 text-justify text-base text-muted-foreground">
-              Se você sente que já tentou várias dietas, começou animada e depois
-              perdeu o ritmo… você não está sozinha. A maioria das pessoas não falha
-              porque falta força de vontade — elas falham porque nunca tiveram um
-              plano claro, estratégico e acompanhado.
-            </p>
-            <p className="mb-8 text-base text-muted-foreground">
-              Vagas limitadas — garanta a sua inscrição!
+            <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
+              Acredito em uma nutrição estratégica, eficiente e alinhada a
+              resultados reais.
             </p>
 
             <div className="w-full max-w-md">
-              <LeadForm />
+              <LeadForm cta={CTA_CONSULTA} />
             </div>
           </div>
 

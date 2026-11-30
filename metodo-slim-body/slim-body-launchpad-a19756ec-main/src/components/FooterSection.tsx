@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CTA_METODO } from "@/lib/cta";
 import LeadModal from "./LeadModal";
 import LogoSVG from "./LogoSVG";
 
@@ -29,10 +30,10 @@ const FooterSection = () => {
             <Button
               size="lg"
               onClick={() => setModalOpen(true)}
-              className="h-14 gap-3 rounded-xl bg-accent px-10 text-lg font-bold text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
+              className="h-auto min-h-14 max-w-full gap-3 whitespace-normal rounded-xl bg-accent px-6 py-3 text-lg font-bold uppercase leading-tight text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl md:px-10"
             >
               <MessageCircle className="h-5 w-5" />
-              Entrar no Grupo
+              {CTA_METODO.label}
             </Button>
           </CardContent>
         </Card>
@@ -55,7 +56,7 @@ const FooterSection = () => {
         </div>
       </div>
 
-      <LeadModal open={modalOpen} onOpenChange={setModalOpen} />
+      <LeadModal cta={CTA_METODO} open={modalOpen} onOpenChange={setModalOpen} />
     </footer>
   );
 };

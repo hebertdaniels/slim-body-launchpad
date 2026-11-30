@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import type { Cta } from "@/lib/cta";
 import {
   Form,
   FormControl,
@@ -33,12 +34,12 @@ const leadSchema = z.object({
 type LeadFormValues = z.infer<typeof leadSchema>;
 
 interface LeadFormProps {
-  buttonLabel?: string;
+  cta: Cta;
   onSuccess?: () => void;
 }
 
 const LeadForm = ({
-  buttonLabel = "Participar grupo de espera",
+  cta,
   onSuccess,
 }: LeadFormProps) => {
   const form = useForm<LeadFormValues>({
@@ -51,7 +52,7 @@ const LeadForm = ({
   });
 
   const onSubmit = (data: LeadFormValues) => {
-    const message = `Olá, meu nome é ${data.nome} e gostaria de preencher uma vaga no grupo de espera do Método Corpo Slim\nNome: ${data.nome}\nE-mail: ${data.email}\nTelefone: ${data.telefone}`;
+    const message = `${cta.message}\n\nNome: ${data.nome}\nE-mail: ${data.email}\nTelefone: ${data.telefone}`;
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/5531982874131?text=${encodedMessage}`;
 
@@ -125,9 +126,9 @@ const LeadForm = ({
         <Button
           type="submit"
           size="lg"
-          className="mt-2 h-14 w-full rounded-lg bg-accent text-lg font-bold text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
+          className="mt-2 h-auto min-h-14 w-full whitespace-normal rounded-lg bg-accent py-3 text-lg font-bold uppercase leading-tight text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
         >
-          {buttonLabel}
+          {cta.label}
         </Button>
       </form>
     </Form>
