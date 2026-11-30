@@ -1,3 +1,4 @@
+import TopBar from "@/components/TopBar";
 import HeroSection from "@/components/HeroSection";
 import ShowcaseSection from "@/components/ShowcaseSection";
 import ReaffirmSection from "@/components/ReaffirmSection";
@@ -9,6 +10,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <TopBar />
       <main role="main">
         <HeroSection />
         <ShowcaseSection />
