@@ -18,3 +18,8 @@ export const CTA_METODO: Cta = {
   label: "Fazer parte do Método Corpo Slim",
   message: "Tenho interesse no Método Corpo Slim.",
 };
+
+const WHATSAPP_NUMBER = "5531982874131";
+
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

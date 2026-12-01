@@ -24,7 +24,7 @@ const ReaffirmSectionAlt = () => {
         <div className="w-full md:w-1/2 md:self-start">
           <h2
             id="reaffirm-alt-title"
-            className="mb-6 pt-12 text-3xl font-bold leading-tight text-foreground md:pt-12 md:text-4xl lg:pt-0">
+            className="mb-6 pt-12 text-3xl font-bold leading-tight text-heading md:pt-12 md:text-4xl lg:pt-0">
             
             Para quem é o{" "}
             <span className="text-primary">Método Corpo Slim?</span>

@@ -1,8 +1,7 @@
 import { useState, useRef } from "react";
 import { Brain, Dumbbell, MessageCircle, Play, Salad, Sun, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CTA_METODO } from "@/lib/cta";
-import LeadModal from "./LeadModal";
+import { CTA_METODO, whatsappUrl } from "@/lib/cta";
 
 const pilares = [
   {
@@ -28,7 +27,6 @@ const pilares = [
 ];
 
 const ReaffirmSection = () => {
-  const [modalOpen, setModalOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -116,15 +114,15 @@ const ReaffirmSection = () => {
         <div className="text-center">
           <Button
             size="lg"
-            onClick={() => setModalOpen(true)}
+            asChild
             className="h-auto min-h-14 max-w-full gap-3 whitespace-normal rounded-xl bg-accent px-6 py-3 text-lg font-bold uppercase leading-tight text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl md:px-10">
-            <MessageCircle className="h-5 w-5" />
-            {CTA_METODO.label}
+            <a href={whatsappUrl(CTA_METODO.message)} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-5 w-5" />
+              {CTA_METODO.label}
+            </a>
           </Button>
         </div>
       </div>
-
-      <LeadModal cta={CTA_METODO} open={modalOpen} onOpenChange={setModalOpen} />
     </section>
   );
 };

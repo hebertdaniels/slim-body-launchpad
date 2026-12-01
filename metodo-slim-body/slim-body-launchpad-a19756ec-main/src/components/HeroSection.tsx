@@ -15,7 +15,7 @@ const HeroSection = () => {
           <div className="flex w-full max-w-md flex-col items-center self-center text-center md:items-end md:self-auto md:text-right">
             <h1
               id="hero-title"
-              className="mb-6 text-[2.5rem] font-light leading-none tracking-tight text-foreground md:text-[3rem] lg:text-[4rem]"
+              className="mb-6 text-[2.5rem] font-light leading-none tracking-tight text-heading md:text-[3rem] lg:text-[4rem]"
             >
               Camila Matos
               <span className="mt-2 block text-[0.6em] text-primary">Nutricionista</span>

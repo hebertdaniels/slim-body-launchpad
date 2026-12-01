@@ -6,6 +6,7 @@
   :root {
     --background: 40 30% 97%;
     --foreground: 200 25% 15%;
+    --heading: 192 24% 28%;
 
     --card: 40 25% 95%;
     --card-foreground: 200 25% 15%;
@@ -47,6 +48,7 @@
   .dark {
     --background: 210 30% 8%;
     --foreground: 40 20% 92%;
+    --heading: 40 20% 92%;
 
     --card: 210 25% 12%;
     --card-foreground: 40 20% 92%;

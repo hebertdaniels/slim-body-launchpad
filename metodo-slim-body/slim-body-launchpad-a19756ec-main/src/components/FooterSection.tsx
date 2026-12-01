@@ -1,21 +1,17 @@
-import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CTA_METODO } from "@/lib/cta";
-import LeadModal from "./LeadModal";
+import { CTA_METODO, whatsappUrl } from "@/lib/cta";
 import LogoSVG from "./LogoSVG";
 
 const FooterSection = () => {
-  const [modalOpen, setModalOpen] = useState(false);
-
   return (
     <footer className="bg-background py-16 md:py-24" role="contentinfo">
       <div className="mx-auto max-w-5xl px-4 md:px-8">
         {/* CTA Card */}
         <Card className="mb-12 border-primary/20 bg-card shadow-2xl">
           <CardContent className="p-8 text-center md:p-12">
-            <h2 className="mb-3 text-3xl font-bold text-foreground md:text-4xl">
+            <h2 className="mb-3 text-3xl font-bold text-heading md:text-4xl">
               Garanta sua vaga no{" "}
               <span className="text-primary">Método Corpo Slim</span>
             </h2>
@@ -29,11 +25,13 @@ const FooterSection = () => {
             </p>
             <Button
               size="lg"
-              onClick={() => setModalOpen(true)}
+              asChild
               className="h-auto min-h-14 max-w-full gap-3 whitespace-normal rounded-xl bg-accent px-6 py-3 text-lg font-bold uppercase leading-tight text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl md:px-10"
             >
-              <MessageCircle className="h-5 w-5" />
-              {CTA_METODO.label}
+              <a href={whatsappUrl(CTA_METODO.message)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-5 w-5" />
+                {CTA_METODO.label}
+              </a>
             </Button>
           </CardContent>
         </Card>
@@ -55,8 +53,6 @@ const FooterSection = () => {
           </p>
         </div>
       </div>
-
-      <LeadModal cta={CTA_METODO} open={modalOpen} onOpenChange={setModalOpen} />
     </footer>
   );
 };

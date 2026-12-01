@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Cta } from "@/lib/cta";
+import { type Cta, whatsappUrl } from "@/lib/cta";
 import {
   Form,
   FormControl,
@@ -35,13 +35,9 @@ type LeadFormValues = z.infer<typeof leadSchema>;
 
 interface LeadFormProps {
   cta: Cta;
-  onSuccess?: () => void;
 }
 
-const LeadForm = ({
-  cta,
-  onSuccess,
-}: LeadFormProps) => {
+const LeadForm = ({ cta }: LeadFormProps) => {
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(leadSchema),
     defaultValues: {
@@ -53,11 +49,8 @@ const LeadForm = ({
 
   const onSubmit = (data: LeadFormValues) => {
     const message = `${cta.message}\n\nNome: ${data.nome}\nE-mail: ${data.email}\nTelefone: ${data.telefone}`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/5531982874131?text=${encodedMessage}`;
 
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    onSuccess?.();
+    window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
   };
 
   return (

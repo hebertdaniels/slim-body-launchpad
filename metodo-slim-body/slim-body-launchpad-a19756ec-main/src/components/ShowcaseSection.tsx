@@ -1,9 +1,8 @@
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CTA_PLANOS } from "@/lib/cta";
-import LeadModal from "./LeadModal";
+import { CTA_PLANOS, whatsappUrl } from "@/lib/cta";
 
 const images = [
   { src: "/images/emagrecimento_metodo_corpo_slim_01A.jpg", alt: "Antes - Resultado 1" },
@@ -19,7 +18,6 @@ const images = [
 ];
 
 const ShowcaseSection = () => {
-  const [modalOpen, setModalOpen] = useState(false);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -39,7 +37,7 @@ const ShowcaseSection = () => {
         <div className="mb-12 text-center">
           <h2
             id="showcase-title"
-            className="mb-4 text-3xl font-bold text-foreground md:text-4xl"
+            className="mb-4 text-3xl font-bold text-heading md:text-4xl"
           >
             Resultados que{" "}
             <span className="text-primary">transformam vidas</span>
@@ -94,16 +92,16 @@ const ShowcaseSection = () => {
         <div className="text-center">
           <Button
             size="lg"
-            onClick={() => setModalOpen(true)}
+            asChild
             className="h-14 gap-3 rounded-xl bg-accent px-10 text-lg font-bold text-accent-foreground shadow-lg transition-all hover:bg-accent/90 hover:shadow-xl"
           >
-            <MessageCircle className="h-5 w-5" />
-            <span className="uppercase">{CTA_PLANOS.label}</span>
+            <a href={whatsappUrl(CTA_PLANOS.message)} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-5 w-5" />
+              <span className="uppercase">{CTA_PLANOS.label}</span>
+            </a>
           </Button>
         </div>
       </div>
-
-      <LeadModal cta={CTA_PLANOS} open={modalOpen} onOpenChange={setModalOpen} />
     </section>
   );
 };
